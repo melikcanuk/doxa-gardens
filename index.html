@@ -1,0 +1,885 @@
+﻿<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0a">
+<title>Doxa Gardens · Otopeni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/stills/01-aerial.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/stills/02-street.jpg">
+<link rel="preload" as="image" href="assets/stills/03-facade.jpg">
+<style>
+:root {
+  color-scheme: dark;
+  --black: #0b0b0a;
+  --gold: linear-gradient(115deg,#8a6a2b 0%,#e9cf86 22%,#b8923f 42%,#f6e3a6 60%,#a7812f 80%,#d9b866 100%);
+  --action: linear-gradient(120deg,#ebd397,#f6e3a6 56%,#d9b866);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Manrope, system-ui, sans-serif;
+  --gutter: clamp(18px,4.4vw,74px);
+}
+*,*::before,*::after { box-sizing: border-box; }
+body { margin: 0; background: var(--black); color: #fff; font: 500 14px/1.5 var(--sans); }
+button,input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="-1"]:focus-visible {
+  outline: 2px solid #fff2bf;
+  outline-offset: 4px;
+}
+a { color: inherit; text-underline-offset: .2em; }
+[hidden] { display: none !important; }
+h1,h2,p,figure,dl,dd { margin: 0; }
+.glass {
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.34);
+  box-shadow: 0 9px 38px rgba(11,11,10,.18);
+}
+.pill,.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 15px;
+  font-weight: 800;
+}
+.pill { background: rgba(11,11,10,.22); border: 1px solid rgba(255,255,255,.48); }
+.pill:hover,.pill[aria-current="location"] { background: rgba(255,255,255,.24); }
+.primary { background: var(--action); color: #21190c; border: 1px solid transparent; }
+.primary:hover { background: #fae7ad; }
+.eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+.path { height: 100svh; }
+body[data-phase="tour"] .path { height: 700svh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: #25251d; }
+.media,.media img,.media video,.shade,.view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.media img,.media video { object-fit: cover; object-position: var(--position,50%) center; }
+.media img { transform-origin: var(--focus,50% 50%); }
+.media { pointer-events: none; overflow: hidden; }
+.intro-image { opacity: 0; }
+.intro-image:first-child { opacity: 1; }
+.intro-image.drift { animation: drift 20s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.055); } }
+.tour-media img { opacity: 0; }
+.cut { z-index: 10; }
+.map-hotspot,.map-panel { visibility: hidden !important; pointer-events: none !important; }
+.stage:has(#cut:not([hidden])) .view { opacity: 0 !important; visibility: hidden; }
+.shade {
+  pointer-events: none;
+  background: linear-gradient(180deg,rgba(11,11,10,.46),transparent 29%,transparent 65%,rgba(11,11,10,.42)),
+    linear-gradient(90deg,rgba(11,11,10,.32),transparent 52%,transparent 68%,rgba(11,11,10,.14));
+  z-index: 11;
+}
+body[data-phase="map"] .shade {
+  background: linear-gradient(180deg,rgba(11,11,10,.52),transparent 32%,transparent 67%,rgba(11,11,10,.37)),
+    linear-gradient(90deg,rgba(11,11,10,.37),transparent 57%);
+}
+.view { z-index: 12; pointer-events: none; }
+.view button,.view a,.view input { pointer-events: auto; }
+.view.busy button { pointer-events: none; }
+.masthead {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 16;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 14px var(--gutter);
+}
+.brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  background: none;
+  text-align: left;
+  text-shadow: 0 2px 10px #0b0b0a;
+}
+.brand svg { width: 23px; height: 34px; }
+.brand b,.brand small { display: block; line-height: 1; }
+.brand b { font: 700 27px/.92 var(--serif); letter-spacing: .12em; }
+.brand small { margin-top: 5px; font-size: 7px; font-weight: 800; letter-spacing: .19em; }
+.langs { display: flex; padding: 2px; border-radius: 999px; }
+.langs button { border: 0; background: transparent; border-radius: 999px; min-width: 41px; height: 40px; padding: 0 5px; font-size: 11px; font-weight: 800; letter-spacing: .055em; }
+.langs button[aria-pressed="true"] { background: #fff; color: var(--black); }
+.tour-nav { grid-column: 1/-1; grid-row: 2; display: flex; gap: 4px; flex-wrap: wrap; }
+.tour-nav button { font-size: 9px; padding-inline: 9px; min-height: 36px; letter-spacing: .065em; text-transform: uppercase; }
+.tour-nav .primary { font-size: 10px; text-transform: none; letter-spacing: 0; }
+.progress { position: absolute; z-index: 20; inset: 0 0 auto; height: 2px; background: rgba(255,255,255,.2); pointer-events: none; }
+.progress div { height: 100%; background: var(--action); transform-origin: left; transform: scaleX(0); }
+.map-title,.street-title { position: absolute; left: var(--gutter); top: 16%; }
+.map-title h1,.street-title h2,.facade-title h2 {
+  font: 600 clamp(58px,10.3vw,154px)/.79 var(--serif);
+  letter-spacing: -.055em;
+  max-width: 12ch;
+  margin-top: 14px;
+  text-wrap: balance;
+  text-shadow: 0 7px 35px rgba(11,11,10,.27);
+}
+.map-title h1 span { white-space: nowrap; }
+.map-panel,.caption,.chip,.airport,.end-card { border-radius: 16px; }
+.map-panel {
+  position: absolute;
+  inset: auto var(--gutter) max(18px, env(safe-area-inset-bottom));
+  padding: 15px 17px;
+  background-color: rgba(41,38,29,.42);
+  pointer-events: auto;
+}
+.panel-heading { display: flex; align-items: baseline; gap: 10px; }
+.number { font: 500 57px/.77 var(--serif); letter-spacing: -.055em; }
+.panel-summary { font-weight: 800; margin-top: 9px; }
+.panel-list { list-style: none; margin: 7px 0 12px; padding: 0; display: grid; gap: 4px; font-size: 11px; }
+.panel-list li { display: flex; gap: 8px; align-items: center; }
+.panel-list li::before { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.map-panel button { width: 100%; justify-content: space-between; }
+.map-hotspot,.street-pin {
+  position: absolute;
+  left: var(--x, var(--desktop-x));
+  top: var(--y, var(--desktop-y));
+  transform: translate(-50%,-50%);
+}
+.map-hotspot {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 3px;
+  white-space: nowrap;
+  font-weight: 800;
+}
+.map-label { padding: 6px 12px; border-radius: 22px; background-color: rgba(26,30,24,.48); }
+.map-marker { position: relative; min-width: 44px; height: 48px; display: grid; place-items: center; }
+.map-marker svg { width: 36px; height: 44px; filter: drop-shadow(0 4px 5px #30240c9e); }
+.map-marker::after,.street-pin.main::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid #f6e3a6;
+  border-radius: 50%;
+  animation: pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse { from { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.7); } }
+.street-title h2 { font-size: clamp(50px,7.6vw,110px); }
+.street-pin { width: 48px; height: 48px; border-radius: 50%; background-color: rgba(25,29,23,.36); font-weight: 800; }
+.street-pin.main { width: 55px; height: 55px; color: #21190c; background: var(--action); border-color: #f6e3a6; }
+.chip { grid-column: 1/-1; grid-row: 3; justify-self: start; display: flex; align-items: center; gap: 9px; padding: 8px 12px; background-color: rgba(20,18,14,.4); }
+.chip i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.chip strong,.chip span { display: block; }
+.chip strong { font-size: 11px; }
+.chip span { font-size: 10px; }
+.facade-title { position: absolute; inset: 32% var(--gutter) auto; text-align: center; }
+.facade-title h2 {
+  max-width: none;
+  font-size: clamp(83px,15vw,218px);
+  line-height: .95;
+  background: var(--gold);
+  color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 18px rgba(11,11,10,.53));
+}
+.facade-title button { margin-top: 14px; background-color: rgba(20,18,14,.32); }
+.caption {
+  position: absolute;
+  left: var(--gutter);
+  bottom: max(22px, env(safe-area-inset-bottom));
+  width: min(390px,calc(100% - var(--gutter) * 2));
+  padding: 15px 19px 17px;
+  background-color: rgba(22,20,15,.43);
+}
+.caption strong { display: block; font: 600 clamp(29px,3vw,39px)/.95 var(--serif); }
+.caption span { display: block; margin-top: 7px; font-size: 12px; }
+.airport {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(40,40,33,.44);
+  padding: 7px 13px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 800;
+}
+.airport::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - .5px);
+  width: 1px;
+  height: 18px;
+  background: #fff8;
+}
+.end {
+  position: absolute;
+  z-index: 15;
+  inset: 0;
+  padding: 154px var(--gutter) 15px;
+  display: grid;
+  place-items: center;
+  background: rgba(11,11,10,.25);
+  backdrop-filter: blur(11px);
+}
+.end-card {
+  width: min(100%,492px);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(17px,3vw,40px);
+  background-color: rgba(35,30,21,.48);
+}
+.end-card h2 { font: 600 clamp(54px,7vw,92px)/.83 var(--serif); letter-spacing: -.045em; margin: 11px 0 16px; }
+.specs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; border-block: 1px solid #fff5; padding: 8px 0 10px; }
+.specs div { display: flex; flex-direction: column-reverse; }
+.specs dt { font-size: 10px; }
+.specs dd { font: 600 clamp(25px,4vw,32px)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.price { margin-top: 11px; font-size: clamp(20px,3vw,29px); font-weight: 800; }
+.total { font-size: 11px; }
+.deed { display: inline-block; margin-top: 9px; padding: 4px 9px; border: 1px solid #fff6; border-radius: 99px; font-size: 10px; font-weight: 800; }
+.question { margin: 14px 0 8px; font-weight: 800; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; }
+dialog { color: #fff; width: min(calc(100% - 30px),440px); max-height: calc(100svh - 30px); padding: 24px; border-radius: 16px; background-color: rgba(36,31,23,.88) !important; }
+dialog::backdrop { background: rgba(11,11,10,.55); backdrop-filter: blur(8px); }
+.dialog-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 15px; }
+.dialog-head h2 { font: 600 36px/.95 var(--serif); }
+form { display: grid; gap: 10px; }
+.field { display: grid; gap: 4px; }
+.field input { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #fff7; border-radius: 8px; background: rgba(11,11,10,.35); color: #fff; font-size: 16px; }
+.consent { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; }
+.consent input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #e9cf86; }
+#form-status:empty { display: none; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 15px var(--gutter); font-size: 11px; }
+footer p { color: #ddd6cc; }
+.sal { display: inline-flex; gap: 5px; align-items: center; border: 1px solid #fff6; border-radius: 5px; padding: 4px 7px; text-decoration: none; }
+.sal b { padding: 1px 4px; background: #fff; color: var(--black); border-radius: 2px; }
+@media (max-width: 699px) {
+  .street-image { --position: 52%; }
+  .street-pin[data-villa="01"] { --x: 77%; --y: 45%; }
+  .street-pin[data-villa="02"] { --x: 40%; --y: 48%; }
+  .street-pin[data-villa="03"] { --x: 18%; --y: 52%; }
+  .map-hotspot { --x: 42%; }
+  .facade-image { --position: 48%; }
+}
+@media (min-width: 700px) {
+  .masthead { padding-top: 24px; }
+  .map-title,.street-title { top: 19%; }
+  .map-panel { inset: auto var(--gutter) 13% auto; width: clamp(260px,25vw,386px); padding: clamp(20px,2.5vw,37px); }
+  .panel-heading { align-items: start; flex-direction: column; gap: 16px; }
+  .number { font-size: clamp(94px,9vw,143px); }
+  .panel-summary { margin-top: 16px; }
+  .panel-list { font-size: 12px; margin: 13px 0 20px; gap: 7px; }
+  .tour-nav { justify-self: center; }
+  .tour-nav button { font-size: 10px; min-height: 40px; padding-inline: 13px; }
+  .tour-nav .primary { font-size: 12px; }
+  .caption { bottom: 6%; }
+}
+@media (min-width: 1020px) {
+  .masthead { grid-template-columns: 1fr auto 1fr; }
+  .langs { grid-column: 3; justify-self: end; }
+  .tour-nav { grid-column: 2; grid-row: 1; gap: 6px; }
+  .chip { position: absolute; top: 89px; left: var(--gutter); }
+  .end { padding-top: 86px; }
+}
+@media (max-height: 540px) {
+  .map-panel { bottom: 8px; }
+  .map-title h1 { font-size: clamp(40px,8vw,80px); }
+  .end { padding-top: 110px; place-items: start center; }
+  .caption { padding-block: 8px; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation: none !important; }
+}
+</style>
+</head>
+<body data-phase="map">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#8a6a2b"/><stop offset=".22" stop-color="#e9cf86"/><stop offset=".42" stop-color="#b8923f"/><stop offset=".6" stop-color="#f6e3a6"/><stop offset=".8" stop-color="#a7812f"/><stop offset="1" stop-color="#d9b866"/>
+    </linearGradient>
+    <radialGradient id="lgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#f6e3a6" stop-opacity="0"/></radialGradient>
+    <symbol id="mark" viewBox="22 8 104 144">
+      <path d="M30 20 L40 13 L40 147 L30 140 Z" fill="url(#lg)"/>
+      <rect x="41" y="18" width="7" height="124" fill="url(#lgl)" opacity=".55"/>
+      <path d="M50 20 H62 A58 60 0 0 1 62 140 H50" fill="none" stroke="url(#lg)" stroke-width="7"/>
+    </symbol>
+  </defs>
+</svg>
+<main id="tour-path" class="path">
+  <div class="stage">
+    <div class="media" aria-hidden="true">
+      <img id="aerial" class="intro-image drift" src="assets/stills/01-aerial.jpg" width="1664" height="936" alt="" fetchpriority="high">
+      <img id="street-image" class="intro-image street-image" src="assets/stills/02-street.jpg" width="1664" height="936" alt="">
+      <div id="tour-media" class="media tour-media" hidden></div>
+      <video id="tour-video" muted playsinline preload="auto" hidden></video>
+      <video id="cut" class="cut" muted playsinline preload="auto" hidden></video>
+    </div>
+    <div class="shade"></div>
+    <header class="masthead">
+      <button id="brand" type="button" class="brand" aria-label="Doxa Development">
+        <svg viewBox="22 8 104 144" aria-hidden="true"><use href="#mark"/></svg>
+        <span><b>DOXA</b><small>DEVELOPMENT</small></span>
+      </button>
+      <nav class="tour-nav" aria-label="Doxa Gardens" hidden>
+        <button type="button" class="pill" data-jump="home" data-i="home">Acasă</button>
+        <button type="button" class="pill" data-jump="house" data-i="house">Casa</button>
+        <button type="button" class="pill" data-jump="rooms" data-i="rooms">Camere</button>
+        <button type="button" class="pill" data-jump="price" data-i="priceNav">Preț</button>
+        <button type="button" class="primary" data-jump="book"><span data-i="book">Programați o vizionare</span><span aria-hidden="true">↗</span></button>
+      </nav>
+      <div class="glass langs" role="group" aria-label="Limba · Language · Dil">
+        <button type="button" data-lang="ro" lang="ro" aria-label="Română" aria-pressed="true">RO</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+      </div>
+      <div class="chip glass" hidden><i aria-hidden="true"></i><div><strong id="chip-title">Vila 01 · Doxa Gardens</strong><span data-i="chip">4 dormitoare · ~200 m² · 350.000 € + TVA</span></div></div>
+    </header>
+    <div class="progress" hidden><div></div></div>
+    <section id="map" class="view" aria-labelledby="map-heading">
+      <div class="map-title">
+        <p class="eyebrow">Doxa Gardens · Otopeni</p>
+        <h1 id="map-heading" data-i="mapTitle">Alegeți-vă casa</h1>
+      </div>
+      <button type="button" class="map-hotspot" style="--desktop-x:45%;--desktop-y:55%" data-dive>
+        <span class="map-label glass">Doxa Gardens</span>
+        <span class="map-marker">
+          <svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 2A15 15 0 0 0 3 17c0 9 15 24 15 24s15-15 15-24A15 15 0 0 0 18 2Z" fill="#e9cf86" stroke="#f6e3a6" stroke-width="2"/><circle cx="18" cy="17" r="5" fill="#624b23"/></svg>
+        </span>
+      </button>
+      <aside class="map-panel glass">
+        <div class="panel-heading"><span class="eyebrow" data-i="street">Strada</span><strong class="number">01</strong></div>
+        <p class="panel-summary" data-i="summary">12 vile · intabulare garantată</p>
+        <ul class="panel-list">
+          <li data-i="near">Lângă Aeroportul Henri Coandă.</li>
+          <li data-i="plot">Grădină privată · 300 m² teren</li>
+        </ul>
+        <button type="button" class="primary" data-dive><span data-i="dive">Coborâți pe stradă</span><span aria-hidden="true">↘</span></button>
+      </aside>
+    </section>
+    <section id="street" class="view" aria-labelledby="street-heading" hidden>
+      <div class="street-title">
+        <p class="eyebrow" data-i="streetEyebrow">Strada Doxa Gardens</p>
+        <h2 id="street-heading" data-i="streetTitle" tabindex="-1">Atingeți o vilă</h2>
+      </div>
+      <button type="button" class="street-pin main glass" style="--desktop-x:70%;--desktop-y:45%" data-villa="01">01</button>
+      <button type="button" class="street-pin glass" style="--desktop-x:35%;--desktop-y:48%" data-villa="02">02</button>
+      <button type="button" class="street-pin glass" style="--desktop-x:22%;--desktop-y:50%" data-villa="03">03</button>
+    </section>
+    <section id="interior" class="view" aria-label="Doxa Gardens" hidden>
+      <div id="facade-title" class="facade-title">
+        <h2 id="villa-heading" tabindex="-1">Vila 01</h2>
+        <button type="button" class="pill" data-jump="door"><span data-i="door">Deschideți ușa</span><span aria-hidden="true">↓</span></button>
+      </div>
+      <figure class="caption glass"><figcaption><strong id="scene-title">Intrarea</strong><span id="scene-line">Ușa se deschide pentru dumneavoastră.</span></figcaption></figure>
+      <div id="airport" class="airport glass" data-i="airport" hidden>Aeroportul Henri Coandă · Otopeni</div>
+    </section>
+    <section id="end" class="end" aria-labelledby="end-title" hidden>
+      <div class="end-card glass">
+        <p class="eyebrow" data-i="welcome">Bine ați venit acasă</p>
+        <h2 id="end-title" tabindex="-1">Vila 01</h2>
+        <dl class="specs">
+          <div><dt data-i="beds">dormitoare</dt><dd>4</dd></div>
+          <div><dt data-i="baths">băi</dt><dd>2</dd></div>
+          <div><dt data-i="area">m² utili</dt><dd>~200</dd></div>
+          <div><dt data-i="land">m² teren</dt><dd>300</dd></div>
+        </dl>
+        <p class="price" data-i="price">350.000 € + TVA</p>
+        <p class="total" data-i="total">Preț total cu TVA 21%: 423.500 €</p>
+        <p class="deed" data-i="deed">Intabulare garantată</p>
+        <p class="question" data-i="question">Este aceasta casa dumneavoastră?</p>
+        <div class="actions">
+          <button id="yes" type="button" class="primary" data-i="yes">Da</button>
+          <button id="another" type="button" class="pill" data-i="another">Nu, văd alta</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="legal" hidden>
+  <a href="politica-confidentialitate.html" data-i="privacy">Politica de confidențialitate</a>
+  <a href="informatii-legale.html" data-i="legal">Informații legale</a>
+  <a class="sal" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener" aria-label="ANPC · SAL"><b>SAL</b> ANPC</a>
+  <p data-i="concept">Randări de concept generate cu AI, cu caracter ilustrativ.</p>
+</footer>
+<dialog id="viewing" class="glass" aria-labelledby="form-title">
+  <div class="dialog-head">
+    <h2 id="form-title" data-i="book">Programați o vizionare</h2>
+    <button id="close-form" type="button" class="pill" data-i="close">Închideți</button>
+  </div>
+  <form id="request">
+    <label class="field"><span data-i="name">Numele dumneavoastră</span><input name="name" autocomplete="name" required autofocus></label>
+    <label class="field"><span data-i="contact">Telefon sau e-mail</span><input name="contact" required></label>
+    <div class="consent">
+      <input id="consent" type="checkbox" name="consent" required>
+      <div><label for="consent" data-i="consent">Sunt de acord ca Doxa Development SRL să folosească aceste date pentru a-mi răspunde la cerere.</label> <a href="politica-confidentialitate.html" target="_blank" rel="noopener" data-i="privacy">Politica de confidențialitate</a></div>
+    </div>
+    <button type="submit" class="primary" data-i="submit">Trimiteți cererea</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</dialog>
+<script>
+const copy = {
+  ro: {
+    mapTitle: 'Alegeți-vă casa', street: 'Strada', summary: '12 vile · intabulare garantată',
+    near: 'Lângă Aeroportul Henri Coandă.', plot: 'Grădină privată · 300 m² teren', dive: 'Coborâți pe stradă',
+    streetEyebrow: 'Strada Doxa Gardens', streetTitle: 'Atingeți o vilă', villa: 'Vila',
+    home: 'Acasă', house: 'Casa', rooms: 'Camere', priceNav: 'Preț', book: 'Programați o vizionare',
+    door: 'Deschideți ușa', chip: '4 dormitoare · ~200 m² · 350.000 € + TVA',
+    airport: 'Aeroportul Henri Coandă · Otopeni', welcome: 'Bine ați venit acasă',
+    beds: 'dormitoare', baths: 'băi', area: 'm² utili', land: 'm² teren', price: '350.000 € + TVA',
+    total: 'Preț total cu TVA 21%: 423.500 €', deed: 'Intabulare garantată',
+    question: 'Este aceasta casa dumneavoastră?', yes: 'Da', another: 'Nu, văd alta',
+    privacy: 'Politica de confidențialitate', legal: 'Informații legale',
+    concept: 'Randări de concept generate cu AI, cu caracter ilustrativ.',
+    close: 'Închideți', name: 'Numele dumneavoastră', contact: 'Telefon sau e-mail',
+    consent: 'Sunt de acord ca Doxa Development SRL să folosească aceste date pentru a-mi răspunde la cerere.',
+    submit: 'Trimiteți cererea', invalid: 'Introduceți numele și datele de contact.',
+    missing: 'Datele de contact nu au fost încă adăugate.', ready: 'Mesajul a fost pregătit. Trimiteți-l din aplicație.',
+    message: 'Aș dori să programez o vizionare.',
+    scenes: [
+      ['Intrarea', 'Ușa se deschide pentru dumneavoastră.'],
+      ['Holul cu scara', 'Scară centrală, cu ieșire spre terasă.'],
+      ['Livingul', 'Living, dining și bucătărie, într-un singur spațiu.'],
+      ['Bucătăria', 'Bucătărie cu insulă și ieșire spre terasă.'],
+      ['Terasa de 12 m²', 'Lumina serii e a dumneavoastră.'],
+      ['Etajul', 'Patru dormitoare la etaj.'],
+      ['Grădina privată', 'Deschideți ușile glisante și livingul continuă afară.']
+    ]
+  },
+  en: {
+    mapTitle: 'Choose your home', street: 'Street', summary: '12 villas · title registration guaranteed',
+    near: 'Next to Henri Coandă Airport.', plot: 'Private garden · 300 m² plot', dive: 'Go down to the street',
+    streetEyebrow: 'Doxa Gardens street', streetTitle: 'Tap a villa', villa: 'Villa',
+    home: 'Home', house: 'The house', rooms: 'Rooms', priceNav: 'Price', book: 'Book a private viewing',
+    door: 'Open the door', chip: '4 bedrooms · ~200 m² · €350,000 + VAT',
+    airport: 'Henri Coandă Airport · Otopeni', welcome: 'Welcome home',
+    beds: 'bedrooms', baths: 'bathrooms', area: 'usable m²', land: 'plot m²', price: '€350,000 + VAT',
+    total: 'Total incl. 21% VAT: €423,500', deed: 'Title registration guaranteed',
+    question: 'Is this your home?', yes: 'Yes', another: 'No, show me another',
+    privacy: 'Privacy policy', legal: 'Legal information',
+    concept: 'AI-generated concept renders, for illustration only.',
+    close: 'Close', name: 'Your name', contact: 'Phone or email',
+    consent: 'I agree that Doxa Development SRL may use these details to answer my request.',
+    submit: 'Send request', invalid: 'Please enter your name and contact details.',
+    missing: 'Contact details have yet to be added.', ready: 'Your message is ready. Send it from your app.',
+    message: 'I would like to book a viewing.',
+    scenes: [
+      ['The entrance', 'The door opens for you.'],
+      ['The hall and staircase', 'A central staircase and access to the terrace.'],
+      ['The living room', 'Living, dining and kitchen in one space.'],
+      ['The kitchen', 'An island kitchen with access to the terrace.'],
+      ['The 12 m² terrace', 'The evening light is yours.'],
+      ['The upper floor', 'Four bedrooms upstairs.'],
+      ['The private garden', 'Open the sliding doors and the living room continues outside.']
+    ]
+  },
+  tr: {
+    mapTitle: 'Evinizi seçin', street: 'Sokak', summary: '12 villa · tapu garantili',
+    near: 'Henri Coandă Havalimanı’nın yanı başında.', plot: 'Özel bahçe · 300 m² arsa', dive: 'Sokağa inin',
+    streetEyebrow: 'Doxa Gardens sokağı', streetTitle: 'Bir villaya dokunun', villa: 'Vila',
+    home: 'Ana sayfa', house: 'Ev', rooms: 'Odalar', priceNav: 'Fiyat', book: 'Ziyaret randevusu alın',
+    door: 'Kapıyı açın', chip: '4 yatak odası · ~200 m² · 350.000 € + KDV',
+    airport: 'Henri Coandă Havalimanı · Otopeni', welcome: 'Evinize hoş geldiniz',
+    beds: 'yatak odası', baths: 'banyo', area: 'm² kullanım', land: 'm² arsa', price: '350.000 € + KDV',
+    total: 'KDV %21 dahil toplam: 423.500 €', deed: 'Tapu garantili',
+    question: 'Burası sizin eviniz mi?', yes: 'Evet', another: 'Hayır, başka bir ev göreyim',
+    privacy: 'Gizlilik politikası', legal: 'Yasal bilgiler',
+    concept: 'Yapay zekâ ile üretilmiş konsept görseller temsilidir.',
+    close: 'Kapat', name: 'Adınız', contact: 'Telefon veya e-posta',
+    consent: 'Doxa Development SRL’nin bu bilgileri talebime yanıt vermek için kullanmasını kabul ediyorum.',
+    submit: 'Talebi gönderin', invalid: 'Lütfen adınızı ve iletişim bilginizi yazın.',
+    missing: 'İletişim kanalı henüz eklenmedi.', ready: 'Mesajınız hazırlandı. Uygulamada gönder tuşuna basın.',
+    message: 'Ziyaret randevusu almak istiyorum.',
+    scenes: [
+      ['Giriş', 'Kapı sizin için açılıyor.'],
+      ['Hol ve merdiven', 'Merkezi merdiven ve terasa çıkış.'],
+      ['Salon', 'Salon, yemek ve mutfak tek hacimde.'],
+      ['Mutfak', 'Adalı mutfaktan terasa çıkış.'],
+      ['12 m² teras', 'Akşam ışığı sizin.'],
+      ['Üst kat', 'Üst katta dört yatak odası.'],
+      ['Özel bahçe', 'Sürgülü kapıları açınca salon dışarıya uzanıyor.']
+    ]
+  }
+};
+
+const SCENES = [
+  { still: '03-facade', start: 0, end: .14, focus: '56% 58%' },
+  { still: '04-foyer', start: .14, end: .28, focus: '49% 62%' },
+  { still: '05-living', start: .28, end: .42, focus: '55% 53%' },
+  { still: '06-kitchen', start: .42, end: .56, focus: '48% 53%' },
+  { still: '07-terrace', start: .56, end: .70, focus: '50% 43%' },
+  { still: '08-upstairs', start: .70, end: .84, focus: '57% 53%' },
+  { still: '09-rear', start: .84, end: 1, focus: '55% 54%' }
+];
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const stage = $('.stage');
+const path = $('#tour-path');
+const map = $('#map');
+const street = $('#street');
+const interior = $('#interior');
+const end = $('#end');
+const aerial = $('#aerial');
+const streetImage = $('#street-image');
+const tourMedia = $('#tour-media');
+const tourVideo = $('#tour-video');
+const cut = $('#cut');
+const progress = $('.progress');
+const progressLine = $('.progress div');
+const viewing = $('#viewing');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const sceneImages = SCENES.map(scene => {
+  const image = new Image(1664, 936);
+  image.alt = '';
+  image.decoding = 'async';
+  image.src = 'assets/stills/' + scene.still + '.jpg';
+  image.style.setProperty('--focus', scene.focus);
+  tourMedia.append(image);
+  return image;
+});
+sceneImages[0].className = 'facade-image';
+
+const isServed = location.protocol === 'http:' || location.protocol === 'https:';
+async function hasVideo(url) {
+  if (!isServed) return false;
+  try {
+    const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
+    const contentType = response.headers.get('content-type') || '';
+    return response.ok && !contentType.includes('text/html');
+  } catch {
+    return true;
+  }
+}
+const videoPaths = { tour: 'assets/tour.mp4', dive: 'assets/dive.mp4', drive: 'assets/drive.mp4' };
+const videos = Object.fromEntries(Object.entries(videoPaths).map(([key, url]) => [key, hasVideo(url)]));
+
+const companyReady = new Promise(resolve => {
+  if (window.COMPANY) {
+    resolve();
+    return;
+  }
+  const script = document.createElement('script');
+  script.src = 'company.js';
+  script.onload = script.onerror = resolve;
+  document.head.append(script);
+});
+
+let phase = 'map';
+let villa = '01';
+let language = 'ro';
+let currentScene = 0;
+let camera = 0;
+let frame = 0;
+let lastFrame;
+let busy = false;
+let useVideo = false;
+
+function t(key) {
+  return copy[language][key];
+}
+
+function villaName() {
+  return t('villa') + ' ' + villa;
+}
+
+function paintCopy() {
+  $('#chip-title').textContent = villaName() + ' · Doxa Gardens';
+  $('#villa-heading').textContent = villaName();
+  $('#end-title').textContent = villaName();
+  const [title, line] = t('scenes')[currentScene];
+  $('#scene-title').textContent = title;
+  $('#scene-line').textContent = line;
+  $('#airport').hidden = currentScene !== 4;
+}
+
+function applyLanguage(next) {
+  language = next;
+  document.documentElement.lang = next;
+  for (const element of $$('[data-i]')) element.textContent = t(element.dataset.i);
+  if (next === 'ro') {
+    const word = document.createElement('span');
+    word.textContent = 'Alegeți-vă';
+    $('#map-heading').replaceChildren(word, ' casa');
+  }
+  for (const button of $$('[data-lang]')) {
+    button.setAttribute('aria-pressed', button.dataset.lang === next);
+  }
+  for (const button of $$('[data-villa]')) {
+    button.setAttribute('aria-label', t('villa') + ' ' + button.dataset.villa);
+  }
+  paintCopy();
+  try { localStorage.setItem('doxa-lang', next); } catch {}
+}
+
+try {
+  const saved = localStorage.getItem('doxa-lang');
+  if (Object.hasOwn(copy, saved)) language = saved;
+} catch {}
+applyLanguage(language);
+
+function goToPhase(next) {
+  phase = next;
+  document.body.dataset.phase = next;
+  map.hidden = phase !== 'map';
+  street.hidden = phase !== 'street';
+  interior.hidden = phase !== 'tour';
+  $('.chip').hidden = phase !== 'tour';
+  tourMedia.hidden = phase !== 'tour' || useVideo;
+  tourVideo.hidden = phase !== 'tour' || !useVideo;
+  $('.tour-nav').hidden = progress.hidden = $('#legal').hidden = phase !== 'tour';
+  aerial.style.opacity = phase === 'map' ? '1' : '0';
+  streetImage.style.opacity = phase === 'street' ? '1' : '0';
+  aerial.classList.toggle('drift', phase === 'map');
+  end.hidden = true;
+  camera = 0;
+  if (phase === 'tour') {
+    paintCopy();
+    render(0);
+    schedule();
+  }
+}
+
+function pinPoint(pin) {
+  const rectangle = (pin.querySelector('.map-marker') || pin).getBoundingClientRect();
+  const viewport = stage.getBoundingClientRect();
+  return {
+    x: (rectangle.left + rectangle.width / 2 - viewport.left) / viewport.width,
+    y: (rectangle.top + rectangle.height / 2 - viewport.top) / viewport.height
+  };
+}
+
+async function zoomTransition(from, to, point) {
+  const reduced = motion.matches;
+  const original = getComputedStyle(from).transform;
+  from.classList.remove('drift');
+  from.style.transformOrigin = (point.x * 100) + '% ' + (point.y * 100) + '%';
+  const zoom = { transform: 'scale(2.2)' };
+  const outgoing = from.animate(
+    reduced ? [{ opacity: 1 }, { opacity: 1 }] : [{ transform: original }, zoom],
+    { duration: reduced ? 230 : 1200, easing: 'ease-in-out', fill: 'both' }
+  );
+  const incoming = to.animate(
+    reduced ? [{ opacity: 0 }, { opacity: 1 }] :
+      [{ transform: 'scale(1.15)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
+    { delay: reduced ? 0 : 650, duration: reduced ? 230 : 750, easing: 'ease-in-out', fill: 'both' }
+  );
+  await Promise.all([outgoing.finished, incoming.finished]);
+  outgoing.cancel();
+  incoming.cancel();
+  from.style.removeProperty('transform-origin');
+}
+
+async function playCut(key) {
+  if (!await videos[key]) return false;
+  return new Promise(resolve => {
+    let started = false;
+    let finished = false;
+    let timer = setTimeout(() => finish(false), 12000);
+    const finish = completed => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      cut.onended = cut.onerror = cut.onplaying = null;
+      cut.hidden = true;
+      cut.pause();
+      cut.removeAttribute('src');
+      cut.load();
+      resolve(completed);
+    };
+    cut.onended = () => finish(started);
+    cut.onerror = () => finish(false);
+    cut.onplaying = () => {
+      started = true;
+      clearTimeout(timer);
+      timer = setTimeout(() => finish(false), cut.duration * 1000 + 3000);
+      cut.hidden = false;
+    };
+    cut.src = videoPaths[key];
+    cut.play().catch(() => finish(false));
+  });
+}
+
+async function advance(next, trigger) {
+  if (busy || phase === 'tour') return;
+  busy = true;
+  const entering = next === 'tour';
+  const from = entering ? streetImage : aerial;
+  const to = entering ? sceneImages[0] : streetImage;
+  const outgoingView = entering ? street : map;
+  const point = pinPoint(entering ? trigger : $('.map-hotspot'));
+  if (entering) {
+    villa = trigger.dataset.villa;
+    tourMedia.hidden = false;
+    for (const image of sceneImages) image.style.opacity = '0';
+    to.style.zIndex = '1';
+  }
+  outgoingView.classList.add('busy');
+  const fade = outgoingView.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: motion.matches ? 150 : 260, easing: 'ease-out', fill: 'forwards'
+  });
+  try {
+    const played = !motion.matches && await playCut(entering ? 'drive' : 'dive');
+    if (!played) await zoomTransition(from, to, point);
+    goToPhase(next);
+    const heading = entering ? $('#villa-heading') : $('#street-heading');
+    heading.focus({ preventScroll: true });
+  } finally {
+    fade.cancel();
+    outgoingView.classList.remove('busy');
+    busy = false;
+  }
+}
+
+const clamp = value => Math.min(1, Math.max(0, value));
+const ease = value => value * value * (3 - 2 * value);
+const scrollLength = () => path.offsetHeight - stage.offsetHeight;
+
+function render(value) {
+  let index = SCENES.findIndex(scene => value < scene.end);
+  if (index < 0) index = SCENES.length - 1;
+  const scene = SCENES[index];
+  const fraction = clamp((value - scene.start) / (scene.end - scene.start));
+  const blend = SCENES[index + 1] ? ease(clamp((fraction - .69) / .31)) : 0;
+
+  if (useVideo) {
+    const time = value * tourVideo.duration;
+    const difference = Math.abs(tourVideo.currentTime - time);
+    if (difference > .018 || (difference > 0 && (value === 0 || value === 1))) tourVideo.currentTime = time;
+  } else {
+    sceneImages.forEach((image, position) => {
+      const active = position === index;
+      const incoming = position === index + 1 && blend > 0;
+      image.style.opacity = active ? '1' : incoming ? String(blend) : '0';
+      if (!active && !incoming) return;
+      image.style.zIndex = active ? '1' : '2';
+      const settled = position === 0 ? 1 : 1.035;
+      const scale = active ? settled + (1.25 - settled) * fraction : 1 + .035 * blend;
+      image.style.transform = motion.matches ? 'none' : 'scale(' + scale + ')';
+    });
+  }
+
+  const captionIndex = !useVideo && blend >= .66 ? index + 1 : index;
+  if (captionIndex !== currentScene) {
+    currentScene = captionIndex;
+    paintCopy();
+  }
+  const atEnd = value >= .985;
+  end.hidden = !atEnd;
+  interior.hidden = atEnd;
+  $('.chip').hidden = atEnd;
+  $('#facade-title').hidden = value > .095;
+  progressLine.style.transform = 'scaleX(' + value + ')';
+  const activeJump = atEnd ? 'price' : value >= SCENES[2].start ? 'rooms' : 'house';
+  for (const button of $$('.tour-nav [data-jump]')) {
+    if (button.dataset.jump === activeJump) button.setAttribute('aria-current', 'location');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+function tick(time) {
+  frame = 0;
+  if (phase !== 'tour') return;
+  const target = clamp(scrollY / Math.max(1, scrollLength()));
+  const delta = Math.abs(target - camera);
+  const elapsed = lastFrame === undefined ? 16.7 : Math.min(48, time - lastFrame);
+  lastFrame = time;
+  const smooth = 1 - Math.exp(-elapsed / 85);
+  camera = motion.matches || delta < .0004 ? target : camera + (target - camera) * smooth;
+  render(camera);
+  if (camera !== target) schedule();
+  else lastFrame = undefined;
+}
+
+function schedule() {
+  if (!frame && phase === 'tour') frame = requestAnimationFrame(tick);
+}
+
+videos.tour.then(available => {
+  if (!available) return;
+  tourVideo.addEventListener('loadeddata', () => {
+    if (!Number.isFinite(tourVideo.duration) || tourVideo.duration <= 0) return;
+    useVideo = true;
+    if (phase !== 'tour') return;
+    render(camera);
+    tourVideo.hidden = false;
+    tourMedia.hidden = true;
+  }, { once: true });
+  tourVideo.addEventListener('error', () => {
+    useVideo = false;
+    tourVideo.hidden = true;
+    tourMedia.hidden = phase !== 'tour';
+    schedule();
+  });
+  fetch(videoPaths.tour).then(r => r.ok ? r.blob() : Promise.reject())
+    .then(blob => { tourVideo.src = URL.createObjectURL(blob); })
+    .catch(() => { tourVideo.src = videoPaths.tour; });
+});
+
+function resetTo(next, focusTarget) {
+  if (busy) return;
+  scrollTo({ top: 0, behavior: 'instant' });
+  goToPhase(next);
+  focusTarget.focus({ preventScroll: true });
+}
+
+function jump(target) {
+  if (target === 'home') return resetTo('street', $('.street-pin.main'));
+  if (target === 'book') return openForm();
+  const positions = { house: 0, door: SCENES[1].start, rooms: SCENES[2].start + .015, price: 1 };
+  scrollTo({ top: scrollLength() * positions[target], behavior: motion.matches ? 'instant' : 'smooth' });
+}
+
+function openForm() {
+  $('#form-status').textContent = '';
+  viewing.showModal();
+}
+
+$$('[data-lang]').forEach(button => button.addEventListener('click', () => applyLanguage(button.dataset.lang)));
+$$('[data-dive]').forEach(button => button.addEventListener('click', () => advance('street', button)));
+$$('[data-villa]').forEach(button => button.addEventListener('click', () => advance('tour', button)));
+$$('[data-jump]').forEach(button => button.addEventListener('click', () => jump(button.dataset.jump)));
+$('#brand').addEventListener('click', () => resetTo('street', $('.street-pin.main')));
+setTimeout(() => { if (phase === 'map') advance('street', $('.map-hotspot')); }, 1600);
+$('#another').addEventListener('click', () => resetTo('street', $('.street-pin.main')));
+$('#yes').addEventListener('click', openForm);
+$('#close-form').addEventListener('click', () => viewing.close());
+window.addEventListener('scroll', schedule, { passive: true });
+window.addEventListener('resize', schedule);
+motion.addEventListener('change', schedule);
+
+$('#request').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const name = data.get('name').trim();
+  const contact = data.get('contact').trim();
+  const status = $('#form-status');
+  if (!name || !contact) {
+    status.textContent = t('invalid');
+    return;
+  }
+  await companyReady;
+  const company = window.COMPANY || {};
+  const number = String(company.whatsapp || '').replace(/\D/g, '');
+  const message = encodeURIComponent(['Doxa Gardens · ' + villaName(), t('message'), name, contact].join('\n'));
+  const href = number ? 'https://wa.me/' + number + '?text=' + message :
+    company.email ? 'mailto:' + company.email + '?subject=Doxa%20Gardens&body=' + message : '';
+  status.textContent = t(href ? 'ready' : 'missing');
+  if (href) location.href = href;
+});
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+</script>
+</body>
+</html>
