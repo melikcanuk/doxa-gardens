@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Doxa Gardens · From plot to home</title>
+<meta name="description" content="Scroll from an empty plot to the finished living room of Villa 01, Doxa Gardens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#f6f1e8; --muted:rgba(246,241,232,.72); --gold:#d6b27a; --bg:#0d0c0a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; }
+  .track { height: calc(var(--n) * 100svh); position:relative; }
+  .stage { position:sticky; top:0; height:100svh; overflow:hidden; }
+  .frame { position:absolute; inset:0; opacity:0; will-change:opacity, transform; }
+  .frame img { width:100%; height:100%; object-fit:cover; display:block; }
+  .frame:first-child { opacity:1; }
+  .shade { position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%); }
+  header { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
+    padding:max(16px, env(safe-area-inset-top)) 20px 0; z-index:3; }
+  .brand { font-family:'Cormorant Garamond', serif; font-size:22px; letter-spacing:.04em; color:var(--ink); text-decoration:none; }
+  .tag { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); border:1px solid rgba(246,241,232,.35);
+    padding:6px 10px; border-radius:999px; backdrop-filter:blur(6px); }
+  .caption { position:absolute; left:20px; right:20px; bottom:max(28px, env(safe-area-inset-bottom)); z-index:3; max-width:640px; }
+  .step { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+  h1 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(34px, 6vw, 68px); line-height:1.02; }
+  .caption p { margin-top:10px; color:var(--muted); font-size:15px; line-height:1.5; max-width:46ch; }
+  .caption > * { transition:opacity .35s ease, transform .35s ease; }
+  .caption.swap > * { opacity:0; transform:translateY(8px); }
+  .rail { position:absolute; right:16px; top:50%; translate:0 -50%; display:flex; flex-direction:column; gap:10px; z-index:3; }
+  .rail button { width:8px; height:8px; border-radius:50%; border:0; background:rgba(246,241,232,.35); cursor:pointer; padding:0; }
+  .rail button[aria-current="true"] { background:var(--gold); transform:scale(1.4); }
+  .bar { position:absolute; left:0; top:0; height:2px; background:var(--gold); width:calc(var(--p, 0) * 100%); z-index:4; }
+  .hint { position:absolute; left:50%; bottom:14px; translate:-50% 0; font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--muted); z-index:3; transition:opacity .4s; }
+  .end { min-height:100svh; display:grid; place-items:center; text-align:center; padding:40px 20px; background:var(--bg); }
+  .end h2 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(32px, 5vw, 56px); }
+  .end p { color:var(--muted); margin:14px auto 26px; max-width:44ch; line-height:1.55; }
+  .cta { display:inline-block; background:var(--gold); color:#1a140b; text-decoration:none; font-weight:500; padding:14px 24px; border-radius:999px; }
+  @media (prefers-reduced-motion: reduce) { .frame { transform:none !important; } .caption > * { transition:none; } }
+</style>
+</head>
+<body>
+<div class="track" id="track">
+  <div class="stage">
+    <div id="frames"></div>
+    <div class="shade"></div>
+    <div class="bar"></div>
+    <header><a class="brand" href="https://doxa.agenticsummons.co.uk/">Doxa Gardens</a><span class="tag">Villa 01 · build story</span></header>
+    <nav class="rail" id="rail" aria-label="Build steps"></nav>
+    <div class="caption" id="cap"><div class="step" id="step"></div><h1 id="title"></h1><p id="text"></p></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</div>
+<section class="end">
+  <div>
+    <h2>Welcome home.</h2>
+    <p>From an empty plot to a finished living room: this is how Villa 01 comes together. Four bedrooms, about 200 m², minutes from Henri Coandă airport.</p>
+    <a class="cta" href="https://doxa.agenticsummons.co.uk/">Explore the villas</a>
+  </div>
+</section>
+<script>
+const STAGES = [
+  ['stages/s1-plot.webp',        'The plot',        'An empty site, staked out. Everything starts here.'],
+  ['stages/s2-foundation.webp',  'Foundation',      'Reinforced concrete slab poured on compacted ground.'],
+  ['stages/s3-groundfloor.webp', 'Ground floor',    'Load-bearing walls and columns rise.'],
+  ['stages/s4-structure.webp',   'Structure',       'Both storeys closed in. The shape of the house is clear.'],
+  ['stages/s5-roof.webp',        'Roof & windows',  'Weather-tight: roof on, windows in.'],
+  ['stages/s7-facade.webp',      'Finished',        'Render, stone, landscaping. Villa 01 is complete.'],
+  ['stages/s6-shell.webp',       'Step inside',     'The living room before finishes: light, volume, proportion.'],
+  ['stages/s8-living.webp',      'Living room',     'Finished, furnished, ready to live in.'],
+];
+const n = STAGES.length, framesEl = document.getElementById('frames'), rail = document.getElementById('rail');
+const track = document.getElementById('track'), cap = document.getElementById('cap');
+track.style.setProperty('--n', n + 1);
+const frames = STAGES.map(([src, title], i) => {
+  const f = document.createElement('div'); f.className = 'frame';
+  f.innerHTML = `<img src="${src}" alt="${title}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`;
+  framesEl.appendChild(f);
+  const b = document.createElement('button'); b.setAttribute('aria-label', `Step ${i + 1}: ${title}`);
+  b.onclick = () => scrollTo({ top: track.offsetTop + (i / (n - 1)) * (track.offsetHeight - innerHeight), behavior: 'smooth' });
+  rail.appendChild(b);
+  return f;
+});
+const dots = [...rail.children];
+let shown = -1;
+function setCaption(i) {
+  if (i === shown) return;
+  shown = i; cap.classList.add('swap');
+  setTimeout(() => {
+    document.getElementById('step').textContent = `Step ${i + 1} of ${n}`;
+    document.getElementById('title').textContent = STAGES[i][1];
+    document.getElementById('text').textContent = STAGES[i][2];
+    cap.classList.remove('swap');
+  }, shown === 0 && !cap.dataset.init ? 0 : 180);
+  cap.dataset.init = 1;
+  dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking = false;
+function update() {
+  ticking = false;
+  const max = track.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max));
+  track.style.setProperty('--p', p);
+  const pos = p * (n - 1), i = Math.floor(pos), t = pos - i;
+  // hold each image for the middle of its segment, crossfade near the boundary
+  const fade = Math.min(1, Math.max(0, (t - 0.55) / 0.4));
+  frames.forEach((f, k) => {
+    const o = k === i ? 1 : (k === i + 1 ? fade : 0);
+    f.style.opacity = o;
+    f.style.zIndex = k === i + 1 ? 2 : 1;
+    if (!reduce) f.style.transform = `scale(${1.08 - 0.08 * Math.min(1, Math.max(0, pos - k + 1) / 2)})`;
+  });
+  setCaption(Math.round(pos));
+  document.getElementById('hint').style.opacity = p > 0.02 ? 0 : 1;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+addEventListener('resize', update);
+update();
+</script>
+</body>
+</html>
