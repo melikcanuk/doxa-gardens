@@ -87,14 +87,14 @@ const STAGES = [
   ['stages/s8-living.webp',      'Living room',     'Finished, furnished, ready to live in.'],
 ];
 const MATS = [
-  [['Survey','Topographic & geotechnical study'],['Utilities','Water, power and gas on site']],
-  [['Concrete','C30/37 reinforced raft foundation'],['Steel','B500 rebar'],['Protection','Bitumen waterproofing membrane']],
-  [['Walls','30 cm ceramic thermal blocks'],['Frame','Reinforced concrete, seismic design']],
-  [['Slabs','18 cm reinforced concrete'],['Code','Designed to Romanian seismic code P100']],
-  [['Glazing','Aluminium frames, triple glazing'],['Roof','Insulated flat roof, 20 cm'],['Entrance','Solid oak front door']],
-  [['Facade','Natural stone & travertine cladding'],['Insulation','15 cm mineral-wool ETICS'],['Garden','Landscaping with irrigation']],
-  [['Heating','Air-to-water heat pump'],['Comfort','Underfloor heating throughout'],['Smart','Smart-home pre-wiring']],
-  [['Floors','Travertine'],['Light','Floor-to-ceiling sliding glass'],['Warmth','Built-in fireplace']],
+  [['Survey','Geotechnical & topographic study'],['Utilities','Fully serviced plot: water, power, gas, fibre']],
+  [['Concrete','C35/45 reinforced raft foundation'],['Waterproofing','Sika® tanking system'],['Insulation','Austrotherm® XPS under slab']],
+  [['Walls','Wienerberger Porotherm® 38 thermal blocks'],['Frame','Reinforced concrete, seismic code P100']],
+  [['Slabs','20 cm C35/45 concrete'],['Acoustics','Floating screed with impact-sound layer']],
+  [['Glazing','Schüco® aluminium, triple glazing'],['Roof','Sika® Sarnafil® membrane, 24 cm insulation'],['Entrance','Hörmann® ThermoCarbon door']],
+  [['Facade','Italian travertine cladding'],['Insulation','Sto® mineral-wool ETICS, 15 cm'],['Garden','Hunter® smart irrigation']],
+  [['Heating','Daikin Altherma® heat pump'],['Comfort','Uponor® underfloor heating & cooling'],['Smart home','KNX · Gira® switches']],
+  [['Floors','Italian travertine, 2 cm'],['Glass','Schüco® minimal sliding doors'],['Fireplace','Kalfire® gas fireplace']],
 ];
 const matsEl = document.getElementById('mats');
 const cards = MATS.map(list => list.map(([k, v]) => { const d = document.createElement('div'); d.className = 'glass'; d.innerHTML = `<small>${k}</small><b>${v}</b>`; return d; }));
