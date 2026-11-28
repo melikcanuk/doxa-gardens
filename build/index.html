@@ -15,9 +15,7 @@
   html, body { background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; }
   .track { height: calc(var(--n) * 100svh); position:relative; }
   .stage { position:sticky; top:0; height:100svh; overflow:hidden; }
-  .frame { position:absolute; inset:0; opacity:0; will-change:opacity, transform; }
-  .frame img { width:100%; height:100%; object-fit:cover; display:block; }
-  .frame:first-child { opacity:1; }
+  #vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; background:#0d0c0a; }
   .shade { position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 100%); }
   header { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
@@ -41,13 +39,13 @@
   .end h2 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(32px, 5vw, 56px); }
   .end p { color:var(--muted); margin:14px auto 26px; max-width:44ch; line-height:1.55; }
   .cta { display:inline-block; background:var(--gold); color:#1a140b; text-decoration:none; font-weight:500; padding:14px 24px; border-radius:999px; }
-  @media (prefers-reduced-motion: reduce) { .frame { transform:none !important; } .caption > * { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .caption > * { transition:none; } }
 </style>
 </head>
 <body>
 <div class="track" id="track">
   <div class="stage">
-    <div id="frames"></div>
+    <video id="vid" muted playsinline preload="auto" poster="stages/s1-plot.webp"></video>
     <div class="shade"></div>
     <div class="bar"></div>
     <header><a class="brand" href="https://doxa.agenticsummons.co.uk/">Doxa Gardens</a><span class="tag">Villa 01 · build story</span></header>
@@ -76,15 +74,15 @@ const STAGES = [
 ];
 const n = STAGES.length, framesEl = document.getElementById('frames'), rail = document.getElementById('rail');
 const track = document.getElementById('track'), cap = document.getElementById('cap');
-track.style.setProperty('--n', n + 1);
-const frames = STAGES.map(([src, title], i) => {
-  const f = document.createElement('div'); f.className = 'frame';
-  f.innerHTML = `<img src="${src}" alt="${title}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`;
-  framesEl.appendChild(f);
+track.style.setProperty('--n', 14);
+const vid = document.getElementById('vid');
+fetch('build.mp4').then(r => r.ok ? r.blob() : Promise.reject()).then(bl => { vid.src = URL.createObjectURL(bl); })
+  .catch(() => { vid.src = 'build.mp4'; });
+vid.addEventListener('loadedmetadata', update);
+STAGES.forEach(([, title], i) => {
   const b = document.createElement('button'); b.setAttribute('aria-label', `Step ${i + 1}: ${title}`);
   b.onclick = () => scrollTo({ top: track.offsetTop + (i / (n - 1)) * (track.offsetHeight - innerHeight), behavior: 'smooth' });
   rail.appendChild(b);
-  return f;
 });
 const dots = [...rail.children];
 let shown = -1;
@@ -100,22 +98,14 @@ function setCaption(i) {
   cap.dataset.init = 1;
   dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
 }
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ticking = false;
+let ticking = false, target = 0;
 function update() {
   ticking = false;
   const max = track.offsetHeight - innerHeight;
   const p = Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max));
   track.style.setProperty('--p', p);
-  const pos = p * (n - 1), i = Math.floor(pos), t = pos - i;
-  // hold each image for the middle of its segment, crossfade near the boundary
-  const fade = Math.min(1, Math.max(0, (t - 0.55) / 0.4));
-  frames.forEach((f, k) => {
-    const o = k === i ? 1 : (k === i + 1 ? fade : 0);
-    f.style.opacity = o;
-    f.style.zIndex = k === i + 1 ? 2 : 1;
-    if (!reduce) f.style.transform = `scale(${1.08 - 0.08 * Math.min(1, Math.max(0, pos - k + 1) / 2)})`;
-  });
+  const pos = p * (n - 1);
+  if (vid.duration) { target = p * (vid.duration - 0.05); if (Math.abs(vid.currentTime - target) > 0.01) vid.currentTime = target; }
   setCaption(Math.round(pos));
   document.getElementById('hint').style.opacity = p > 0.02 ? 0 : 1;
 }
