@@ -49,15 +49,13 @@
   .glass b { display:block; font-weight:500; font-size:15px; line-height:1.3; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); position:relative; }
   @media (max-width: 700px) { .mats { right:30px; top:84px; translate:none; gap:8px; width:min(240px, 64vw); }
     .glass { padding:10px 12px 10px 14px; border-radius:16px; } .glass b { font-size:13px; } }
-  .welcome { position:absolute; inset:0; z-index:6; display:grid; place-items:center; text-align:center; pointer-events:none; padding:0 20px;
-    font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(54px, 11vw, 168px); line-height:.95; color:var(--ink); opacity:0; }
-  .outro { position:absolute; inset:0; z-index:5; pointer-events:none; display:grid; align-content:center; padding:72px max(20px, 6vw) 40px;
-    background:rgba(8,7,5,0); }
-  .outro h2 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(30px, 4.4vw, 60px); color:var(--gold); margin-bottom:clamp(14px, 3vh, 34px); opacity:0; }
-  .outro ol { list-style:none; display:grid; gap:clamp(10px, 2.2vh, 22px); }
-  .outro li { display:flex; align-items:baseline; gap:clamp(12px, 2vw, 26px); opacity:0; translate:0 40px; }
-  .outro li span { font-family:Inter, sans-serif; font-size:clamp(12px, 1.2vw, 16px); letter-spacing:.14em; color:var(--gold); min-width:2.2em; }
-  .outro li b { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(26px, 4.2vw, 58px); line-height:1.05; color:var(--ink); }
+  .lux { position:absolute; inset:0; z-index:5; pointer-events:none; background:rgba(8,7,5,0); }
+  .lux article { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; text-align:center; padding:0 22px; opacity:0; }
+  .lux small { font-size:clamp(11px, 1vw, 13px); letter-spacing:.34em; text-transform:uppercase; color:var(--gold); margin-bottom:clamp(18px, 3vh, 30px); }
+  .lux h3 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(40px, 7.2vw, 112px); line-height:.98; letter-spacing:-.01em; color:var(--ink); }
+  .lux i { display:block; width:clamp(48px, 6vw, 84px); height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); margin:clamp(20px, 3.4vh, 34px) 0; }
+  .lux p { font-size:clamp(14px, 1.25vw, 18px); line-height:1.6; color:var(--muted); max-width:38ch; font-weight:300; letter-spacing:.01em; }
+  .lux .wh h3 { font-size:clamp(58px, 12vw, 180px); }
   @media (prefers-reduced-motion: reduce) { .caption > * { transition:none; } }
 </style>
 </head>
@@ -71,17 +69,14 @@
     <div class="mats" id="mats" aria-live="polite"></div>
     <nav class="rail" id="rail" aria-label="Build steps"></nav>
     <div class="caption" id="cap"><div class="step" id="step"></div><h1 id="title"></h1><p id="text"></p></div>
-    <div class="welcome" id="welcome" aria-hidden="true">Welcome home.</div>
-    <div class="outro" id="outro" aria-live="polite">
-      <h2>Why buy at Doxa Gardens</h2>
-      <ol>
-        <li><span>01</span><b>Minutes from Henri Coandă Airport</b></li>
-        <li><span>02</span><b>Only 12 villas on a private street</b></li>
-        <li><span>03</span><b>Title registration guaranteed</b></li>
-        <li><span>04</span><b>300 m² private garden with every villa</b></li>
-        <li><span>05</span><b>4 bedrooms · ~200 m² of living space</b></li>
-        <li><span>06</span><b>Premium materials, built to seismic code P100</b></li>
-      </ol>
+    <div class="lux" id="lux" aria-live="polite">
+      <article><small>01 — Location</small><h3>Minutes from<br>Henri Coandă.</h3><i></i><p>Land in Otopeni, and you are already home.</p></article>
+      <article><small>02 — Privacy</small><h3>Twelve residences.<br>One private street.</h3><i></i><p>A gated enclave, never a crowded development.</p></article>
+      <article><small>03 — Certainty</small><h3>Title registration,<br>guaranteed.</h3><i></i><p>Ownership secured in your name, with complete peace of mind.</p></article>
+      <article><small>04 — Garden</small><h3>Your own 300 m²<br>private garden.</h3><i></i><p>Lavender, olive trees and golden evenings that belong only to you.</p></article>
+      <article><small>05 — Space</small><h3>Four bedrooms.<br>Two hundred square metres.</h3><i></i><p>Room for family, for guests, and for quiet.</p></article>
+      <article><small>06 — Craftsmanship</small><h3>Only the finest<br>materials.</h3><i></i><p>Schüco glazing, Italian travertine, Daikin climate, built to seismic code P100.</p></article>
+      <article class="wh"><h3>Welcome home.</h3></article>
     </div>
     <div class="hint" id="hint">Scroll</div>
   </div>
@@ -125,8 +120,8 @@ function updateMats(pos) {
 }
 const n = STAGES.length, framesEl = document.getElementById('frames'), rail = document.getElementById('rail');
 const track = document.getElementById('track'), cap = document.getElementById('cap');
-const VID = 14, OUT = 9; track.style.setProperty('--n', VID + OUT);
-const welcome = document.getElementById('welcome'), outro = document.getElementById('outro'), outroItems = [outro.querySelector('h2'), ...outro.querySelectorAll('li')];
+const VID = 14, OUT = 16; track.style.setProperty('--n', VID + OUT);
+const lux = document.getElementById('lux'), luxItems = [...lux.children];
 const ui = [cap, rail, document.getElementById('mats')];
 const vid = document.getElementById('vid');
 // direct src (GitHub Pages supports Range); smaller file on phones
@@ -167,17 +162,17 @@ function update() {
   const raw = Math.min(1, Math.max(0, (scrollY - track.offsetTop) / max));
   const p = Math.min(1, raw * (VID + OUT) / VID);
   const q = Math.max(0, (raw * (VID + OUT) - VID) / OUT); // 0..1 after the video ends
-  const dark = Math.min(1, q / 0.25);
-  outro.style.background = `rgba(8,7,5,${0.86 * dark})`;
+  const dark = Math.min(1, q / 0.07);
+  lux.style.background = `rgba(8,7,5,${0.88 * dark})`;
   ui.forEach(el => el.style.opacity = 1 - dark);
-  // welcome: fade in 0.12-0.24, hold, fade out 0.40-0.50
-  const wIn = Math.min(1, Math.max(0, (q - 0.12) / 0.12)), wOut = Math.min(1, Math.max(0, (q - 0.40) / 0.10));
-  const w = wIn * (1 - wOut);
-  welcome.style.opacity = w; welcome.style.scale = 0.92 + 0.08 * wIn + 0.04 * wOut;
-  outroItems.forEach((el, j) => {
-    const t = Math.min(1, Math.max(0, (q - 0.52 - j * 0.06) / 0.09));
-    const e = t * t * (3 - 2 * t);
-    el.style.opacity = e; el.style.translate = `0 ${(1 - e) * 40}px`;
+  const seg = Math.max(0, (q - 0.06) / 0.94) * luxItems.length;
+  luxItems.forEach((el, k) => {
+    const l = seg - k, last = k === luxItems.length - 1;
+    const fin = Math.min(1, Math.max(0, l / 0.3)), fout = last ? 0 : Math.min(1, Math.max(0, (l - 0.72) / 0.28));
+    const e = fin * fin * (3 - 2 * fin);
+    el.style.opacity = e * (1 - fout);
+    el.style.translate = `0 ${(1 - e) * 26 - fout * 26}px`;
+    el.style.letterSpacing = `${(1 - e) * 0.04}em`;
   });
   track.style.setProperty('--p', p);
   const pos = p * (n - 1);
