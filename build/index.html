@@ -76,9 +76,18 @@ const n = STAGES.length, framesEl = document.getElementById('frames'), rail = do
 const track = document.getElementById('track'), cap = document.getElementById('cap');
 track.style.setProperty('--n', 14);
 const vid = document.getElementById('vid');
-fetch('build.mp4').then(r => r.ok ? r.blob() : Promise.reject()).then(bl => { vid.src = URL.createObjectURL(bl); })
-  .catch(() => { vid.src = 'build.mp4'; });
+// direct src (GitHub Pages supports Range); smaller file on phones
+vid.src = matchMedia('(max-width: 900px)').matches ? 'build-m.mp4' : 'build.mp4';
+vid.load();
+// iOS/Android only paint seeked frames after the video has played once
+let primed = false;
+function prime() {
+  if (primed) return; primed = true;
+  const p = vid.play(); if (p && p.then) p.then(() => { vid.pause(); update(); }).catch(() => { primed = false; });
+}
+vid.addEventListener('loadeddata', () => { prime(); update(); });
 vid.addEventListener('loadedmetadata', update);
+['touchstart', 'scroll', 'pointerdown'].forEach(e => addEventListener(e, prime, { passive: true, once: false }));
 STAGES.forEach(([, title], i) => {
   const b = document.createElement('button'); b.setAttribute('aria-label', `Step ${i + 1}: ${title}`);
   b.onclick = () => scrollTo({ top: track.offsetTop + (i / (n - 1)) * (track.offsetHeight - innerHeight), behavior: 'smooth' });
