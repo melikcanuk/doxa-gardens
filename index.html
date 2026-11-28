@@ -50,6 +50,7 @@ h1,h2,p,figure,dl,dd { margin: 0; }
   font-weight: 800;
 }
 .pill { background: rgba(11,11,10,.22); border: 1px solid rgba(255,255,255,.48); }
+a.pill { color: inherit; text-decoration: none; }
 .pill:hover,.pill[aria-current="location"] { background: rgba(255,255,255,.24); }
 .primary { background: var(--action); color: #21190c; border: 1px solid transparent; }
 .primary:hover { background: #fae7ad; }
@@ -112,7 +113,7 @@ body[data-phase="map"] .shade {
 .langs button { border: 0; background: transparent; border-radius: 999px; min-width: 41px; height: 40px; padding: 0 5px; font-size: 11px; font-weight: 800; letter-spacing: .055em; }
 .langs button[aria-pressed="true"] { background: #fff; color: var(--black); }
 .tour-nav { grid-column: 1/-1; grid-row: 2; display: flex; gap: 4px; flex-wrap: wrap; }
-.tour-nav button { font-size: 9px; padding-inline: 9px; min-height: 36px; letter-spacing: .065em; text-transform: uppercase; }
+.tour-nav button, .tour-nav a.pill { font-size: 9px; padding-inline: 9px; min-height: 36px; letter-spacing: .065em; text-transform: uppercase; }
 .tour-nav .primary { font-size: 10px; text-transform: none; letter-spacing: 0; }
 .progress { position: absolute; z-index: 20; inset: 0 0 auto; height: 2px; background: rgba(255,255,255,.2); pointer-events: none; }
 .progress div { height: 100%; background: var(--action); transform-origin: left; transform: scaleX(0); }
@@ -335,6 +336,7 @@ footer p { color: #ddd6cc; }
         <button type="button" class="pill" data-jump="house" data-i="house">Casa</button>
         <button type="button" class="pill" data-jump="rooms" data-i="rooms">Camere</button>
         <button type="button" class="pill" data-jump="price" data-i="priceNav">Preț</button>
+        <a class="pill" href="build/" data-i="buildNav">Construcția</a>
         <button type="button" class="primary" data-jump="book"><span data-i="book">Programați o vizionare</span><span aria-hidden="true">↗</span></button>
       </nav>
       <div class="glass langs" role="group" aria-label="Limba · Language · Dil">
@@ -433,7 +435,7 @@ const copy = {
     mapTitle: 'Alegeți-vă casa', street: 'Strada', summary: '12 vile · intabulare garantată',
     near: 'Lângă Aeroportul Henri Coandă.', plot: 'Grădină privată · 300 m² teren', dive: 'Coborâți pe stradă',
     streetEyebrow: 'Strada Doxa Gardens', streetTitle: 'Atingeți o vilă', villa: 'Vila',
-    home: 'Acasă', house: 'Casa', rooms: 'Camere', priceNav: 'Preț', book: 'Programați o vizionare',
+    home: 'Acasă', house: 'Casa', rooms: 'Camere', priceNav: 'Preț', buildNav: 'Construcția', book: 'Programați o vizionare',
     door: 'Deschideți ușa', chip: '4 dormitoare · ~200 m² · 350.000 € + TVA',
     airport: 'Aeroportul Henri Coandă · Otopeni', welcome: 'Bine ați venit acasă',
     beds: 'dormitoare', baths: 'băi', area: 'm² utili', land: 'm² teren', price: '350.000 € + TVA',
@@ -460,7 +462,7 @@ const copy = {
     mapTitle: 'Choose your home', street: 'Street', summary: '12 villas · title registration guaranteed',
     near: 'Next to Henri Coandă Airport.', plot: 'Private garden · 300 m² plot', dive: 'Go down to the street',
     streetEyebrow: 'Doxa Gardens street', streetTitle: 'Tap a villa', villa: 'Villa',
-    home: 'Home', house: 'The house', rooms: 'Rooms', priceNav: 'Price', book: 'Book a private viewing',
+    home: 'Home', house: 'The house', rooms: 'Rooms', priceNav: 'Price', buildNav: 'Build story', book: 'Book a private viewing',
     door: 'Open the door', chip: '4 bedrooms · ~200 m² · €350,000 + VAT',
     airport: 'Henri Coandă Airport · Otopeni', welcome: 'Welcome home',
     beds: 'bedrooms', baths: 'bathrooms', area: 'usable m²', land: 'plot m²', price: '€350,000 + VAT',
@@ -487,7 +489,7 @@ const copy = {
     mapTitle: 'Evinizi seçin', street: 'Sokak', summary: '12 villa · tapu garantili',
     near: 'Henri Coandă Havalimanı’nın yanı başında.', plot: 'Özel bahçe · 300 m² arsa', dive: 'Sokağa inin',
     streetEyebrow: 'Doxa Gardens sokağı', streetTitle: 'Bir villaya dokunun', villa: 'Vila',
-    home: 'Ana sayfa', house: 'Ev', rooms: 'Odalar', priceNav: 'Fiyat', book: 'Ziyaret randevusu alın',
+    home: 'Ana sayfa', house: 'Ev', rooms: 'Odalar', priceNav: 'Fiyat', buildNav: 'İnşaat süreci', book: 'Ziyaret randevusu alın',
     door: 'Kapıyı açın', chip: '4 yatak odası · ~200 m² · 350.000 € + KDV',
     airport: 'Henri Coandă Havalimanı · Otopeni', welcome: 'Evinize hoş geldiniz',
     beds: 'yatak odası', baths: 'banyo', area: 'm² kullanım', land: 'm² arsa', price: '350.000 € + KDV',
