@@ -39,6 +39,19 @@
   .end h2 { font-family:'Cormorant Garamond', serif; font-weight:500; font-size:clamp(32px, 5vw, 56px); }
   .end p { color:var(--muted); margin:14px auto 26px; max-width:44ch; line-height:1.55; }
   .cta { display:inline-block; background:var(--gold); color:#1a140b; text-decoration:none; font-weight:500; padding:14px 24px; border-radius:999px; }
+  .mats { position:absolute; right:40px; top:50%; translate:0 -50%; display:flex; flex-direction:column; gap:12px; z-index:3; width:min(300px, 62vw); pointer-events:none; }
+  .glass { position:relative; padding:14px 16px 14px 18px; border-radius:20px; overflow:hidden; opacity:0; translate:130% 0;
+    background:linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.07) 55%, rgba(255,255,255,.12));
+    -webkit-backdrop-filter:blur(16px) saturate(180%); backdrop-filter:blur(16px) saturate(180%);
+    border:1px solid rgba(255,255,255,.38);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.12), inset 0 0 22px rgba(255,255,255,.08), 0 12px 36px rgba(0,0,0,.28);
+    will-change:translate, opacity; }
+  .glass::before { content:""; position:absolute; inset:0 0 55% 0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0)); opacity:.55; }
+  .glass small { display:block; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; position:relative; }
+  .glass b { display:block; font-weight:500; font-size:15px; line-height:1.3; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); position:relative; }
+  @media (max-width: 700px) { .mats { right:30px; top:84px; translate:none; gap:8px; width:min(240px, 64vw); }
+    .glass { padding:10px 12px 10px 14px; border-radius:16px; } .glass b { font-size:13px; } }
   @media (prefers-reduced-motion: reduce) { .caption > * { transition:none; } }
 </style>
 </head>
@@ -49,6 +62,7 @@
     <div class="shade"></div>
     <div class="bar"></div>
     <header><a class="brand" href="https://doxa.agenticsummons.co.uk/">Doxa Gardens</a><span class="tag">Villa 01 · build story</span></header>
+    <div class="mats" id="mats" aria-live="polite"></div>
     <nav class="rail" id="rail" aria-label="Build steps"></nav>
     <div class="caption" id="cap"><div class="step" id="step"></div><h1 id="title"></h1><p id="text"></p></div>
     <div class="hint" id="hint">Scroll</div>
@@ -72,6 +86,32 @@ const STAGES = [
   ['stages/s6-shell.webp',       'Step inside',     'The living room before finishes: light, volume, proportion.'],
   ['stages/s8-living.webp',      'Living room',     'Finished, furnished, ready to live in.'],
 ];
+const MATS = [
+  [['Survey','Topographic & geotechnical study'],['Utilities','Water, power and gas on site']],
+  [['Concrete','C30/37 reinforced raft foundation'],['Steel','B500 rebar'],['Protection','Bitumen waterproofing membrane']],
+  [['Walls','30 cm ceramic thermal blocks'],['Frame','Reinforced concrete, seismic design']],
+  [['Slabs','18 cm reinforced concrete'],['Code','Designed to Romanian seismic code P100']],
+  [['Glazing','Aluminium frames, triple glazing'],['Roof','Insulated flat roof, 20 cm'],['Entrance','Solid oak front door']],
+  [['Facade','Natural stone & travertine cladding'],['Insulation','15 cm mineral-wool ETICS'],['Garden','Landscaping with irrigation']],
+  [['Heating','Air-to-water heat pump'],['Comfort','Underfloor heating throughout'],['Smart','Smart-home pre-wiring']],
+  [['Floors','Travertine'],['Light','Floor-to-ceiling sliding glass'],['Warmth','Built-in fireplace']],
+];
+const matsEl = document.getElementById('mats');
+const cards = MATS.map(list => list.map(([k, v]) => { const d = document.createElement('div'); d.className = 'glass'; d.innerHTML = `<small>${k}</small><b>${v}</b>`; return d; }));
+let matStage = -1;
+function updateMats(pos) {
+  const k = Math.min(MATS.length - 1, Math.max(0, Math.round(pos)));
+  if (k !== matStage) { matStage = k; matsEl.replaceChildren(...cards[k]); }
+  const d = pos - k; // -0.5 .. 0.5 around the stage
+  cards[k].forEach((c, j) => {
+    const enter = Math.min(1, Math.max(0, (d + 0.42 - j * 0.07) / 0.16));
+    const exit = k === MATS.length - 1 ? 0 : Math.min(1, Math.max(0, (d - 0.22 + j * 0.05) / 0.16));
+    const off = (1 - enter) + exit;
+    const e = off * off * (3 - 2 * off); // smoothstep
+    c.style.translate = `${e * 130}% 0`;
+    c.style.opacity = 1 - Math.min(1, off * 1.2);
+  });
+}
 const n = STAGES.length, framesEl = document.getElementById('frames'), rail = document.getElementById('rail');
 const track = document.getElementById('track'), cap = document.getElementById('cap');
 track.style.setProperty('--n', 14);
@@ -116,6 +156,7 @@ function update() {
   const pos = p * (n - 1);
   if (vid.duration) { target = p * (vid.duration - 0.05); if (Math.abs(vid.currentTime - target) > 0.01) vid.currentTime = target; }
   setCaption(Math.round(pos));
+  updateMats(pos);
   document.getElementById('hint').style.opacity = p > 0.02 ? 0 : 1;
 }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
